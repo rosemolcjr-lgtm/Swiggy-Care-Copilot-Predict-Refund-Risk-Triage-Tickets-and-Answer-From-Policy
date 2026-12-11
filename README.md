@@ -34,7 +34,7 @@ Open `http://127.0.0.1:8000/` for the frontend and `/docs` for interactive API d
 - `frontend/`: local browser interface
 
 ## Versions used
-The dependency versions are pinned in `requirements.txt`. Record the exact Python, NumPy and pandas versions from your environment after installation. The synthetic generator uses seed 2604.
+The dependency versions are pinned in `requirements.txt`. The verified build environment used Python 3.13.5, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, FastAPI 0.128.2, PyTorch 2.10.0+cpu and XGBoost 3.1.3. SentenceTransformers was unavailable in the build environment, so the 384-dimensional deterministic hashing fallback was used for embedding-dependent checks. The synthetic generator uses seed 2604.
 
 ## Results summary
 | Component | Result from this run |
@@ -43,7 +43,7 @@ The dependency versions are pinned in `requirements.txt`. Record the exact Pytho
 | Champion test ROC AUC | 0.7736 |
 | Champion test F1 at 0.50 | 0.3519 |
 | Part C TF-IDF logistic regression macro-F1 | 0.9554 |
-| Part C sentence-embedding MLP macro-F1 | 0.9501 |
+| Part C 384-dim embedding MLP macro-F1 (hash fallback) | 0.9501 |
 | Part D section retrieval hit@1 / hit@3 | 5/12 / 8/12 (hash fallback; see limitation) |
 
 All numbers are generated from the synthetic dataset in this repository. See the detailed run outputs in `docs/` and `models/training_summary.json`.

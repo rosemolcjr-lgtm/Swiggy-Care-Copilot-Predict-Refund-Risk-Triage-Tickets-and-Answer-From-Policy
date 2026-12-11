@@ -234,3 +234,6 @@ Porter stemming is used after stop-word removal because reducing inflected forms
 | The food was cold and tasted stale when it arrived, also i was promised a refund but nothing has come back to my account, this is urgent!!! | food_quality | refund_status | Mixed complaint clauses or overlapping delivery/payment vocabulary. |
 
 The TF-IDF logistic-regression model is selected for routing because it achieved the higher macro-F1 in this run. The embedding MLP uses two linear layers with ReLU, dropout (0.25) and weight decay (1e-4), CrossEntropyLoss on raw logits, Adam at learning rate 0.01, and 100 epochs; training loss is recorded every 10 epochs.
+
+
+**Embedding runtime note:** SentenceTransformers/MiniLM was not available in the build environment. The MLP therefore used the deterministic 384-dimensional hashing fallback from `src/embeddings.py`; install the pinned `sentence-transformers` dependency and rerun to obtain the required MiniLM embeddings. The TF-IDF classifier and its macro-F1 are unaffected.
