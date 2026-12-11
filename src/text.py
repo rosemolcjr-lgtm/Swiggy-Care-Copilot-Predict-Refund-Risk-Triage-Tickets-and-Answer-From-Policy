@@ -52,7 +52,8 @@ def train_embedding_mlp(epochs=100, learning_rate=0.01):
     from .embeddings import Embedder
     df=pd.read_csv("data/raw/tickets.csv")
     labels=LabelEncoder(); y=labels.fit_transform(df.category)
-    X=Embedder().encode([clean_text(t) for t in df.ticket_text])
+    embedder=Embedder()
+    X=embedder.encode([clean_text(t) for t in df.ticket_text])
     assert X.shape[1]==384
     idx_train,idx_test=train_test_split(np.arange(len(y)),test_size=.2,random_state=42,stratify=y)
     torch.manual_seed(42)
@@ -71,4 +72,6 @@ def train_embedding_mlp(epochs=100, learning_rate=0.01):
     with torch.no_grad(): pred=model(torch.tensor(X[idx_test],dtype=torch.float32)).argmax(1).numpy()
     report=classification_report(y[idx_test],pred,target_names=labels.classes_,output_dict=True,zero_division=0)
     torch.save({"state_dict":model.state_dict(),"classes":labels.classes_.tolist()},"models/ticket_mlp_v1.pt")
-    return {"report":report,"confusion_matrix":confusion_matrix(y[idx_test],pred).tolist(),"losses":losses}
+    return {"report":report,"confusion_matrix":confusion_matrix(y[idx_test],pred).tolist(),"losses":losses,
+            "embedding_backend":embedder.backend,"embedding_dimension":int(X.shape[1]),
+            "learning_rate":float(learning_rate),"epochs":int(epochs),"regularization":"dropout=0.25 and weight_decay=1e-4"}

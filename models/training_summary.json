@@ -1,90 +1,308 @@
 {
-  "rows": [
+  "training_data": "data/processed/orders_model.csv",
+  "random_state": 42,
+  "scoring": "roc_auc",
+  "split": {
+    "train": 3200,
+    "test": 800,
+    "train_negative": 2858,
+    "train_positive": 342,
+    "test_negative": 715,
+    "test_positive": 85
+  },
+  "always_no_refund_accuracy": 0.89375,
+  "baseline_models": [
     {
       "model": "logistic_regression",
       "precision": 0.2350597609561753,
       "recall": 0.6941176470588235,
       "f1": 0.35119047619047616,
       "roc_auc": 0.7910983134512546,
+      "train_auc": 0.7998600419874038,
       "cv_auc_mean": 0.7604558499162797,
-      "cv_auc_std": 0.025488294939216363
+      "cv_auc_std": 0.025488294939216363,
+      "train_cv_gap": 0.03940419207112411
     },
     {
       "model": "random_forest",
-      "precision": 0.8571428571428571,
-      "recall": 0.21176470588235294,
-      "f1": 0.33962264150943394,
-      "roc_auc": 0.7530728095433978,
-      "cv_auc_mean": 0.7467674620719712,
-      "cv_auc_std": 0.015360663419399494
+      "precision": 0.8095238095238095,
+      "recall": 0.2,
+      "f1": 0.32075471698113206,
+      "roc_auc": 0.760855614973262,
+      "train_auc": 0.9999969307453378,
+      "cv_auc_mean": 0.7429448535826273,
+      "cv_auc_std": 0.019332143071637217,
+      "train_cv_gap": 0.2570520771627105
     },
     {
       "model": "xgboost",
-      "precision": 0.8260869565217391,
-      "recall": 0.2235294117647059,
-      "f1": 0.35185185185185186,
-      "roc_auc": 0.773558206499383,
-      "cv_auc_mean": 0.761966526284074,
-      "cv_auc_std": 0.024337241838312623
+      "precision": 0.25,
+      "recall": 0.5764705882352941,
+      "f1": 0.3487544483985765,
+      "roc_auc": 0.771073632250103,
+      "train_auc": 0.9147422439934686,
+      "cv_auc_mean": 0.7537151744137067,
+      "cv_auc_std": 0.018997793533856392,
+      "train_cv_gap": 0.16102706957976187
     }
   ],
+  "logistic_confusion_matrix": [
+    [
+      523,
+      192
+    ],
+    [
+      26,
+      59
+    ]
+  ],
+  "tuning": {
+    "rf_combinations": 9,
+    "rf_best_params": {
+      "max_depth": 8,
+      "n_estimators": 90
+    },
+    "rf_cv_score": 0.7633153906417598,
+    "xgb_combinations": 10,
+    "xgb_best_params": {
+      "subsample": 1.0,
+      "reg_lambda": 3.0,
+      "n_estimators": 90,
+      "min_child_weight": 5,
+      "max_depth": 2,
+      "learning_rate": 0.08,
+      "colsample_bytree": 1.0
+    },
+    "xgb_cv_score": 0.7724771685003209
+  },
+  "tuned_test_metrics": [
+    {
+      "model": "random_forest_tuned",
+      "precision": 0.36363636363636365,
+      "recall": 0.4235294117647059,
+      "f1": 0.391304347826087,
+      "roc_auc": 0.7804360345536816
+    },
+    {
+      "model": "xgboost_tuned",
+      "precision": 0.23348017621145375,
+      "recall": 0.6235294117647059,
+      "f1": 0.33974358974358976,
+      "roc_auc": 0.7850020567667627
+    }
+  ],
+  "champion": "xgboost_tuned",
+  "champion_cv_auc": 0.7724771685003209,
+  "best_untuned_baseline": "logistic_regression",
+  "v1_test_metrics": {
+    "precision": 0.2350597609561753,
+    "recall": 0.6941176470588235,
+    "f1": 0.35119047619047616,
+    "roc_auc": 0.7910983134512546
+  },
+  "v2_test_metrics": {
+    "precision": 0.23348017621145375,
+    "recall": 0.6235294117647059,
+    "f1": 0.33974358974358976,
+    "roc_auc": 0.7850020567667627
+  },
   "thresholds": [
     {
       "threshold": 0.2,
-      "tn": 641,
-      "fp": 74,
-      "fn": 47,
-      "tp": 38,
-      "precision": 0.3392857142857143,
-      "recall": 0.4470588235294118,
-      "f1": 0.38578680203045684,
-      "cost_inr": 6750
+      "tn": 138,
+      "fp": 577,
+      "fn": 3,
+      "tp": 82,
+      "precision": 0.1244309559939302,
+      "recall": 0.9647058823529412,
+      "f1": 0.22043010752688172,
+      "cost_inr": 9015
     },
     {
       "threshold": 0.3,
-      "tn": 687,
-      "fp": 28,
-      "fn": 55,
-      "tp": 30,
-      "precision": 0.5172413793103449,
-      "recall": 0.35294117647058826,
-      "f1": 0.4195804195804196,
-      "cost_inr": 7020
+      "tn": 322,
+      "fp": 393,
+      "fn": 9,
+      "tp": 76,
+      "precision": 0.16204690831556504,
+      "recall": 0.8941176470588236,
+      "f1": 0.2743682310469314,
+      "cost_inr": 6975
     },
     {
       "threshold": 0.4,
-      "tn": 707,
-      "fp": 8,
-      "fn": 62,
-      "tp": 23,
-      "precision": 0.7419354838709677,
-      "recall": 0.27058823529411763,
-      "f1": 0.39655172413793105,
-      "cost_inr": 7560
+      "tn": 440,
+      "fp": 275,
+      "fn": 20,
+      "tp": 65,
+      "precision": 0.19117647058823528,
+      "recall": 0.7647058823529411,
+      "f1": 0.3058823529411765,
+      "cost_inr": 6525
     },
     {
       "threshold": 0.5,
-      "tn": 711,
-      "fp": 4,
-      "fn": 66,
-      "tp": 19,
-      "precision": 0.8260869565217391,
-      "recall": 0.2235294117647059,
-      "f1": 0.35185185185185186,
-      "cost_inr": 7980
+      "tn": 541,
+      "fp": 174,
+      "fn": 32,
+      "tp": 53,
+      "precision": 0.23348017621145375,
+      "recall": 0.6235294117647059,
+      "f1": 0.33974358974358976,
+      "cost_inr": 6450
     }
   ],
-  "threshold": 0.2,
-  "champion": "xgboost",
-  "split": {
-    "train": 3200,
-    "test": 800,
-    "train_positive": 342,
-    "test_positive": 85
+  "risk_threshold": 0.5,
+  "minimum_test_cost_inr": 6450,
+  "regularisation": [
+    {
+      "penalty": "L2",
+      "solver": "lbfgs",
+      "C": 1.0,
+      "zero_coefficients": 0
+    },
+    {
+      "penalty": "L1",
+      "solver": "liblinear",
+      "C": 1.0,
+      "zero_coefficients": 11
+    }
+  ],
+  "l1_zero_features": [
+    "promised_eta_min",
+    "membership_level_code",
+    "city_tier_Metro",
+    "city_tier_Tier-2",
+    "cuisine_category_North Indian",
+    "payment_mode_Cash on Delivery",
+    "payment_mode_Wallet",
+    "weather_Rain",
+    "city_Bengaluru",
+    "membership_level_Gold",
+    "distance_band_short"
+  ],
+  "rf_oob_score": 0.8990625,
+  "rf_impurity_top10": [
+    {
+      "feature": "delay_ratio",
+      "importance": 0.11578493724973407
+    },
+    {
+      "feature": "delay_min",
+      "importance": 0.10766793356286082
+    },
+    {
+      "feature": "actual_delivery_min",
+      "importance": 0.0927409255625189
+    },
+    {
+      "feature": "restaurant_rating",
+      "importance": 0.060865478089238645
+    },
+    {
+      "feature": "value_per_item",
+      "importance": 0.04920886869512022
+    },
+    {
+      "feature": "order_value_inr",
+      "importance": 0.04668876010394488
+    },
+    {
+      "feature": "customer_tenure_days",
+      "importance": 0.04535416502034072
+    },
+    {
+      "feature": "delivery_distance_km",
+      "importance": 0.044868842412710275
+    },
+    {
+      "feature": "avg_order_value_inr",
+      "importance": 0.04468117577106557
+    },
+    {
+      "feature": "promised_eta_min",
+      "importance": 0.042812570030226337
+    }
+  ],
+  "rf_permutation_top10": [
+    {
+      "feature": "delay_ratio",
+      "importance_mean": 0.05016536404771701,
+      "importance_std": 0.010046605939965434
+    },
+    {
+      "feature": "delay_min",
+      "importance_mean": 0.026037021801727712,
+      "importance_std": 0.01433912827962419
+    },
+    {
+      "feature": "actual_delivery_min",
+      "importance_mean": 0.009540106951871663,
+      "importance_std": 0.007553608214595843
+    },
+    {
+      "feature": "restaurant_rating",
+      "importance_mean": 0.019593582887700477,
+      "importance_std": 0.010793597932645121
+    },
+    {
+      "feature": "value_per_item",
+      "importance_mean": -0.002882764294528983,
+      "importance_std": 0.004968629784875363
+    },
+    {
+      "feature": "order_value_inr",
+      "importance_mean": -0.0007503085150143863,
+      "importance_std": 0.0033655619090374967
+    },
+    {
+      "feature": "customer_tenure_days",
+      "importance_mean": 0.004264911559029194,
+      "importance_std": 0.008265325440731476
+    },
+    {
+      "feature": "delivery_distance_km",
+      "importance_mean": -0.01210366104483751,
+      "importance_std": 0.003839177918242555
+    },
+    {
+      "feature": "avg_order_value_inr",
+      "importance_mean": -0.0035178938708350315,
+      "importance_std": 0.0023354068452796782
+    },
+    {
+      "feature": "promised_eta_min",
+      "importance_mean": -0.0011715343480049657,
+      "importance_std": 0.0029995195980601326
+    }
+  ],
+  "importance_interpretation": "The strongest impurity-ranked features are plausible operational drivers only where their permutation importance is positive. These top-ranked columns have non-positive test permutation importance and may be noise or redundant: value_per_item, order_value_inr, delivery_distance_km, avg_order_value_inr, promised_eta_min.",
+  "fairness": {
+    "groups": [
+      {
+        "group": "Metro",
+        "n": 634,
+        "actual_positives": 67,
+        "predicted_risky_share": 0.25709779179810727,
+        "recall": 0.5671641791044776,
+        "precision": 0.2331288343558282
+      },
+      {
+        "group": "Tier-2",
+        "n": 166,
+        "actual_positives": 18,
+        "predicted_risky_share": 0.3855421686746988,
+        "recall": 0.8333333333333334,
+        "precision": 0.234375
+      }
+    ],
+    "absolute_gaps": {
+      "predicted_risky_share": 0.12844437687659155,
+      "recall": 0.2661691542288558,
+      "precision": 0.0012461656441717928
+    },
+    "assessment": "At least one absolute group gap is 10 percentage points or larger, so it deserves investigation; given the small Tier-2 positive count, regard the estimate as unstable.",
+    "mitigation": "Collect more representative Tier-2 labelled outcomes, check subgroup calibration and error causes, then consider training-time sample weighting and re-evaluate on a later stratified hold-out. Do not auto-reject refunds based on this score."
   },
-  "grid_best_params": {
-    "max_depth": 8,
-    "n_estimators": 350
-  },
-  "grid_best_score": 0.7606161478935944
+  "date": "2026-12-11"
 }

@@ -2,7 +2,8 @@ import joblib, pandas as pd, numpy as np, time
 from pathlib import Path
 from .data import clean_orders
 from .features import build_features
-RISK_THRESHOLD=.20
+# Automatically updated by src.train.train_models after the test-set cost table.
+RISK_THRESHOLD = 0.50
 
 def load_model(version="v2"):
     name=version if version.startswith("model_") else f"model_{version}"
