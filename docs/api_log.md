@@ -1,14 +1,17 @@
 # API log
 
-Server start command: `uvicorn app:app --reload`. The request/response pairs below were executed against the in-process FastAPI TestClient so the same endpoint handlers were exercised; timings exclude network and browser latency.
+Server start command: `python -m uvicorn app:app --reload`. Requests below were sent to the running local server at `http://127.0.0.1:8000`; elapsed times were measured around each HTTP request with `time.perf_counter()` and include local HTTP overhead.
+
+Health check: `{"status": "ok", "model_version": "v2"}`
 
 ## POST /predict-risk
-### valid example 1 (58.39 ms)
+
+### 1. valid order 1 (HTTP 200; 320.50 ms)
 Request:
 ```json
 {
-  "order_id": "ORD001627",
   "customer_id": "C0878",
+  "order_id": "ORD001627",
   "order_date": "2026-03-16",
   "order_hour": 22,
   "city": "Mumbai",
@@ -18,7 +21,7 @@ Request:
   "payment_mode": "UPI",
   "weather": "Clear",
   "items_count": 4,
-  "order_value_inr": 864,
+  "order_value_inr": 864.0,
   "delivery_distance_km": 3.0,
   "promised_eta_min": 33,
   "actual_delivery_min": 57,
@@ -26,21 +29,56 @@ Request:
   "customer_age": 29.0,
   "customer_tenure_days": 654,
   "orders_last_90d": 4,
-  "avg_order_value_inr": 766,
-  "refund_requested": 0,
+  "avg_order_value_inr": 766.0,
   "is_high_value_order": true
 }
 ```
 Response:
 ```json
 {
-  "risk_probability": 0.22598221898078918,
-  "threshold": 0.2,
+  "risk_probability": 0.7498786449432373,
+  "threshold": 0.5,
   "flag": true
 }
 ```
 
-### invalid missing required fields (1.90 ms)
+### 2. valid order 2 (HTTP 200; 82.65 ms)
+Request:
+```json
+{
+  "customer_id": "C0788",
+  "order_id": "ORD001259",
+  "order_date": "2026-06-17",
+  "order_hour": 14,
+  "city": "Jaipur",
+  "city_tier": "Tier-2",
+  "cuisine_category": "North Indian",
+  "membership_level": "Gold",
+  "payment_mode": "UPI",
+  "weather": "Clear",
+  "items_count": 4,
+  "order_value_inr": 276.0,
+  "delivery_distance_km": 6.5,
+  "promised_eta_min": 44,
+  "actual_delivery_min": 55,
+  "restaurant_rating": 4.1,
+  "customer_age": 21.0,
+  "customer_tenure_days": 633,
+  "orders_last_90d": 21,
+  "avg_order_value_inr": 337.0,
+  "is_high_value_order": false
+}
+```
+Response:
+```json
+{
+  "risk_probability": 0.24300363659858704,
+  "threshold": 0.5,
+  "flag": false
+}
+```
+
+### 3. invalid missing required fields (HTTP 422; 21.02 ms)
 Request:
 ```json
 {
@@ -264,60 +302,39 @@ Response:
 }
 ```
 
-### valid example 2 (19.93 ms)
-Request:
-```json
-{
-  "order_id": "ORD000266",
-  "customer_id": "C0878",
-  "order_date": "2026-03-16",
-  "order_hour": 22,
-  "city": "Mumbai",
-  "city_tier": "Metro",
-  "cuisine_category": "Biryani",
-  "membership_level": "Silver",
-  "payment_mode": "UPI",
-  "weather": "Clear",
-  "items_count": 4,
-  "order_value_inr": 864,
-  "delivery_distance_km": 3.0,
-  "promised_eta_min": 33,
-  "actual_delivery_min": 57,
-  "restaurant_rating": 3.4,
-  "customer_age": 29.0,
-  "customer_tenure_days": 654,
-  "orders_last_90d": 4,
-  "avg_order_value_inr": 766,
-  "refund_requested": 0,
-  "is_high_value_order": true
-}
-```
-Response:
-```json
-{
-  "risk_probability": 0.22598221898078918,
-  "threshold": 0.2,
-  "flag": true
-}
-```
-
 ## POST /triage
-### valid late delivery (5.13 ms)
+
+### 1. valid late-delivery ticket (HTTP 200; 596.39 ms)
 Request:
 ```json
 {
-  "text": "my order is very late and the rider has not arrived"
+  "text": "My order is very late and has not arrived."
 }
 ```
 Response:
 ```json
 {
   "category": "late_delivery",
-  "confidence": 0.8056293460765355
+  "confidence": 0.7956154396989745
 }
 ```
 
-### invalid empty text (1.33 ms)
+### 2. valid payment ticket (HTTP 200; 9.52 ms)
+Request:
+```json
+{
+  "text": "Money got debited but my order was not confirmed."
+}
+```
+Response:
+```json
+{
+  "category": "payment_failure",
+  "confidence": 0.9290692936652268
+}
+```
+
+### 3. invalid empty text (HTTP 422; 2.49 ms)
 Request:
 ```json
 {
@@ -344,28 +361,14 @@ Response:
 }
 ```
 
-### valid payment issue (3.67 ms)
-Request:
-```json
-{
-  "text": "money got debited but order was not confirmed"
-}
-```
-Response:
-```json
-{
-  "category": "payment_failure",
-  "confidence": 0.9308652618923776
-}
-```
-
 ## POST /ask
-### valid policy question (6.27 ms)
+
+### 1. valid UPI policy question (HTTP 200; 15216.77 ms)
 Request:
 ```json
 {
-  "message": "How long does a card refund take?",
-  "session_id": "api-log-1"
+  "message": "How long does a UPI refund take after approval?",
+  "session_id": "api-evidence-policy"
 }
 ```
 Response:
@@ -377,7 +380,7 @@ Response:
       "thought": "Use the order or policy tool selected by the explicit routing rules.",
       "action": "search_policy",
       "action_input": {
-        "query": "How long does a card refund take?"
+        "query": "How long does a UPI refund take after approval?"
       },
       "observation": {
         "results": [
@@ -385,63 +388,35 @@ Response:
             "id": "P02",
             "text": "## P02 - Refund Timelines\nApproved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days. Refund timelines start when the refund is approved, not when the order was placed.",
             "source": "P02",
-            "score": 0.18892953084628736
+            "score": 0.6949825916500469
           },
           {
-            "id": "P04",
-            "text": "## P04 - Food Quality Complaints\nComplaints about cold, stale, spilled or unhygienic food must be raised within 1 hour of delivery. Verified complaints receive a refund of up to 100 percent of the affected item value and the restaurant is flagged for review.",
-            "source": "P04",
-            "score": 0.11659280700449569
+            "id": "P05",
+            "text": "## P05 - Failed Payments with Amount Deducted\nIf money is deducted but the order is not confirmed, the amount is reversed automatically within 48 hours. If the reversal has not appeared after 48 hours, the customer should contact care with the transaction reference.",
+            "source": "P05",
+            "score": 0.382941284679223
           },
           {
-            "id": "P03",
-            "text": "## P03 - Missing or Wrong Items\nA missing or incorrect item must be reported within 2 hours of delivery. Care will either refund the value of the affected item or arrange a replacement delivery, whichever the customer prefers.",
-            "source": "P03",
-            "score": 0.0918415166488614
+            "id": "P01",
+            "text": "## P01 - Late Delivery Compensation\nWhen an order arrives 30 minutes or more after the promised ETA, the customer receives a 50 INR wallet credit. When it arrives 60 minutes or more after the promised ETA, the credit is 100 INR. Credits are added automatically within 24 hours and do not need a request.",
+            "source": "P01",
+            "score": 0.3801620054800173
           }
         ]
       }
     }
   ],
   "category": "refund_status",
-  "confidence": 0.5051406058630581
+  "confidence": 0.48226890664873606
 }
 ```
 
-### invalid empty message (1.54 ms)
-Request:
-```json
-{
-  "message": "",
-  "session_id": "api-log-invalid"
-}
-```
-Response:
-```json
-{
-  "detail": [
-    {
-      "type": "string_too_short",
-      "loc": [
-        "body",
-        "message"
-      ],
-      "msg": "String should have at least 1 character",
-      "input": "",
-      "ctx": {
-        "min_length": 1
-      }
-    }
-  ]
-}
-```
-
-### valid order follow-up (84.66 ms)
+### 2. valid order follow-up (HTTP 200; 245.84 ms)
 Request:
 ```json
 {
   "message": "My order ORD000266 was late",
-  "session_id": "api-log-2"
+  "session_id": "api-evidence-order"
 }
 ```
 Response:
@@ -487,9 +462,9 @@ Response:
       },
       "observation": {
         "order_id": "ORD000266",
-        "risk_probability": 0.8584114909172058,
+        "risk_probability": 0.94338059425354,
         "risk_flag": true,
-        "threshold": 0.2
+        "threshold": 0.5
       }
     },
     {
@@ -501,27 +476,82 @@ Response:
       "observation": {
         "results": [
           {
-            "id": "P07",
-            "text": "## P07 - Order Cancellation\nAn order can be cancelled free of charge within 60 seconds of placing it. After the restaurant accepts the order, a cancellation fee equal to 50 percent of the order value applies. Once the order is picked up it cannot be cancelled.",
-            "source": "P07",
-            "score": 0.15205718536895432
+            "id": "P03",
+            "text": "## P03 - Missing or Wrong Items\nA missing or incorrect item must be reported within 2 hours of delivery. Care will either refund the value of the affected item or arrange a replacement delivery, whichever the customer prefers.",
+            "source": "P03",
+            "score": 0.4848523078081159
           },
           {
-            "id": "P02",
-            "text": "## P02 - Refund Timelines\nApproved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days. Refund timelines start when the refund is approved, not when the order was placed.",
-            "source": "P02",
-            "score": 0.13054341222182297
+            "id": "P01",
+            "text": "## P01 - Late Delivery Compensation\nWhen an order arrives 30 minutes or more after the promised ETA, the customer receives a 50 INR wallet credit. When it arrives 60 minutes or more after the promised ETA, the credit is 100 INR. Credits are added automatically within 24 hours and do not need a request.",
+            "source": "P01",
+            "score": 0.4286405777978927
           },
           {
-            "id": "P11",
-            "text": "## P11 - Gold Membership Benefits\nGold members get free delivery on orders above 199 INR and priority handling of care tickets. Me
+            "id": "P05",
+            "text": "## P05 - Failed Payments with Amount Deducted\nIf money is deducted but the order is not confirmed, the amount is reversed automatically within 48 hours. If the reversal has not appeared after 48 hours, the customer should contact care with the transaction reference.",
+            "source": "P05",
+            "score": 0.4089080870264943
+          }
+        ]
+      }
+    }
+  ],
+  "category": "late_delivery",
+  "confidence": 0.44287493478365886
+}
+```
+
+### 3. invalid empty message (HTTP 422; 3.91 ms)
+Request:
+```json
+{
+  "message": "",
+  "session_id": "api-evidence-invalid"
+}
+```
+Response:
+```json
+{
+  "detail": [
+    {
+      "type": "string_too_short",
+      "loc": [
+        "body",
+        "message"
+      ],
+      "msg": "String should have at least 1 character",
+      "input": "",
+      "ctx": {
+        "min_length": 1
+      }
+    }
+  ]
+}
 ```
 
 ## Batch versus real-time prediction
 
-| Mode | Total time | Per-order time |
-|---|---:|---:|
-| 100 `predict_one` calls (average) | 14.219 ms per call | 14.219 ms |
-| `predict_batch` over 4000 orders | 0.080 s | 0.020 ms |
+| Mode | Calls/orders | Total time | Per-order time |
+|---|---:|---:|---:|
+| `predict_one` repeated on one order | 100 calls | 6.6810 s | 66.810 ms/call |
+| `predict_batch` over the cleaned dataset | 4000 orders | 0.1595 s | 0.0399 ms/order |
 
-`predict_one` is appropriate for an interactive customer or care-agent lookup where one order needs an immediate score. `predict_batch` is appropriate for a scheduled proactive queue that scores thousands of orders together. The batch path vectorises feature construction and performs one model call after loading the model and segment map once. A 20-row parity check confirmed `predict_batch` and `predict_one` probabilities agree within 1e-9.
+20-row parity check: **PASS**; maximum absolute probability difference = `0` (required tolerance: `1e-9`).
+
+Use `predict_one` for a live care interaction when one order needs an immediate risk score. Use `predict_batch` for a nightly or scheduled proactive review where thousands of orders can be scored together efficiently. Batch processing avoids repeated model and feature-preparation overhead for each record.
+
+Note: These timings are from this local machine and are environment-specific; they are not cloud or production latency measurements.
+## API Verification Summary
+
+| Endpoint | Successful Tests | Validation Tests |
+|---|---:|---:|
+| /predict-risk | 2 | 1 |
+| /triage | 2 | 1 |
+| /ask | 2 | 1 |
+
+All recorded successful endpoint requests returned HTTP 200.
+All recorded invalid-input requests returned HTTP 422.
+
+Health check: PASS
+Batch prediction parity: PASS

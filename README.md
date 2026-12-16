@@ -3,24 +3,70 @@
 ## Overview
 A local, synthetic-data care support prototype that combines refund-risk scoring, ticket triage, policy retrieval, conversation memory, a FastAPI backend and a lightweight browser frontend. This is not Swiggy production data or an official Swiggy service.
 
+
+
 ## Setup
-Use Python 3.11. Create and activate a virtual environment, then install pinned dependencies:
-```bash
+
+Use Python 3.11. Create and activate a virtual environment, then install the required dependencies.
+
+### Windows (PowerShell)
+
+```powershell
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
+
+.venv\Scripts\Activate.ps1
+
 pip install -r requirements.txt
 ```
-Sentence Transformers is pinned in `requirements.txt`. The first MiniLM use downloads the public `sentence-transformers/all-MiniLM-L6-v2` model and caches it locally. To require the assignment's real MiniLM model in PowerShell, set `$env:SWIGGY_EMBEDDING_BACKEND="minilm"`; this disables the fallback and fails clearly if MiniLM cannot load. For offline smoke tests, use `hashing` or leave the default `auto` mode.
 
-After installing requirements, in the VS Code PowerShell terminal run:
+### macOS / Linux
+
+```bash
+python -m venv .venv
+
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+### Embedding Model Setup
+
+Sentence Transformers is pinned in `requirements.txt`.
+
+The first MiniLM use downloads the public model:
+
+`sentence-transformers/all-MiniLM-L6-v2`
+
+The model is cached locally after downloading.
+
+To use the actual MiniLM model in Windows PowerShell, run:
+
 ```powershell
 $env:SWIGGY_EMBEDDING_BACKEND = "minilm"
+```
+
+This disables the fallback and reports an error if MiniLM cannot load.
+
+For offline smoke tests, use `hashing` or leave the default `auto` mode.
+
+### Run Initial Checks
+
+After installing requirements, run these commands from the VS Code terminal:
+
+```powershell
+$env:SWIGGY_EMBEDDING_BACKEND = "minilm"
+
 python -m src.embedding_check
+
 python -m src.text_cli
+
 python -m src.rag_cli
 ```
-The first check should print `Embedding shape: (2, 384)`. The first run downloads the public model; internet access is required only for that initial download. The model card documents this 384-dimensional sentence embedding model.
+
+The embedding check should print:
+
+`Embedding shape: (2, 384)`
+
 
 ## How to reproduce
 Run these commands from the repository root in order:
