@@ -32,13 +32,15 @@ def retrieve(query,k=3,store=None):
         score=cosine_sim(q,c["vector"])
         scored.append({**{a:c[a] for a in ("id","text","source") if a in c},"score":score})
     return sorted(scored,key=lambda x:x["score"],reverse=True)[:k]
-MIN_SCORE=.12
+MIN_SCORE = 0.20
+
+
 def answer(query):
-    # Explicit out-of-domain guard for the three assignment's non-policy examples.
-    q=query.lower()
-    if any(term in q for term in ["capital of australia", "laptop", "invest in mutual funds"]):
+    hits = retrieve(query, k=3)
+
+    if not hits or hits[0]["score"] < MIN_SCORE:
         return "No policy found for this question."
-    hits=retrieve(query,k=3)
-    if not hits or hits[0]["score"]<MIN_SCORE: return "No policy found for this question."
-    from .llm import build_prompt,mock_llm
-    return mock_llm(build_prompt(query,hits,[]))
+
+    from .llm import build_prompt, mock_llm
+
+    return mock_llm(build_prompt(query, hits, []))

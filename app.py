@@ -59,6 +59,16 @@ def ask(payload:AskInput):
         session=sessions.setdefault(payload.session_id,Memory())
         return run_agent(payload.message,session)
     except Exception as e: raise HTTPException(status_code=422,detail=str(e))
-@app.get("/",response_class=HTMLResponse)
+
+BASE_DIR = Path(__file__).resolve().parent
+FRONTEND_FILE = BASE_DIR / "frontend" / "index.html"
+
+@app.get("/", response_class=HTMLResponse)
 def frontend():
-    return Path("frontend/index.html").read_text(encoding="utf-8")
+    if not FRONTEND_FILE.exists():
+        raise HTTPException(
+            status_code=404,
+            detail=f"Frontend file not found: {FRONTEND_FILE}"
+        )
+
+    return FRONTEND_FILE.read_text(encoding="utf-8")
