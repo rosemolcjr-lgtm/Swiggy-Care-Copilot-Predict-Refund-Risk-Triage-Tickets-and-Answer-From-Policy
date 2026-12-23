@@ -1,0 +1,4083 @@
+{
+  "embedding_backend": "minilm",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dimensions": 384,
+  "section_chunks": 12,
+  "fixed_chunks": 15,
+  "questions": [
+    {
+      "question": "When will I receive compensation for a late delivery?",
+      "expected_policy": "P01",
+      "rankings": {
+        "section_semantic": [
+          {
+            "id": "P01",
+            "score": 0.6577687859535217,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "P03",
+            "score": 0.5322507619857788,
+            "relevant_policies": [
+              "P03"
+            ]
+          },
+          {
+            "id": "P12",
+            "score": 0.3959853947162628,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "P05",
+            "score": 0.38335803151130676,
+            "relevant_policies": [
+              "P05"
+            ]
+          },
+          {
+            "id": "P04",
+            "score": 0.37175095081329346,
+            "relevant_policies": [
+              "P04"
+            ]
+          },
+          {
+            "id": "P06",
+            "score": 0.3258596360683441,
+            "relevant_policies": [
+              "P06"
+            ]
+          },
+          {
+            "id": "P02",
+            "score": 0.28576597571372986,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "P07",
+            "score": 0.23641088604927063,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "P11",
+            "score": 0.2126840353012085,
+            "relevant_policies": [
+              "P11"
+            ]
+          },
+          {
+            "id": "P08",
+            "score": 0.1810450404882431,
+            "relevant_policies": [
+              "P08"
+            ]
+          },
+          {
+            "id": "P10",
+            "score": 0.1034189760684967,
+            "relevant_policies": [
+              "P10"
+            ]
+          },
+          {
+            "id": "P09",
+            "score": 0.006030640099197626,
+            "relevant_policies": [
+              "P09"
+            ]
+          }
+        ],
+        "fixed_semantic": [
+          {
+            "id": "FIX000",
+            "score": 0.6654860377311707,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.4407733380794525,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.42464178800582886,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.4001845121383667,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.371671587228775,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.3656621277332306,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.29702839255332947,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.2825331389904022,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.2773362398147583,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.2743130624294281,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.25293853878974915,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.18982429802417755,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.12289293855428696,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.06029515340924263,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.050890546292066574,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          }
+        ],
+        "keyword": [
+          {
+            "id": "FIX000",
+            "score": 0.24973206899751843,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.09920317408928987,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.06474541652017153,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.03188928791519112,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.03011882406111802,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question": "How long does a UPI refund take after approval?",
+      "expected_policy": "P02",
+      "rankings": {
+        "section_semantic": [
+          {
+            "id": "P02",
+            "score": 0.694982647895813,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "P05",
+            "score": 0.3829413056373596,
+            "relevant_policies": [
+              "P05"
+            ]
+          },
+          {
+            "id": "P01",
+            "score": 0.3801620602607727,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "P12",
+            "score": 0.37955641746520996,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "P03",
+            "score": 0.32685890793800354,
+            "relevant_policies": [
+              "P03"
+            ]
+          },
+          {
+            "id": "P07",
+            "score": 0.27314257621765137,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "P04",
+            "score": 0.2568492293357849,
+            "relevant_policies": [
+              "P04"
+            ]
+          },
+          {
+            "id": "P06",
+            "score": 0.12481937557458878,
+            "relevant_policies": [
+              "P06"
+            ]
+          },
+          {
+            "id": "P11",
+            "score": 0.12159403413534164,
+            "relevant_policies": [
+              "P11"
+            ]
+          },
+          {
+            "id": "P08",
+            "score": 0.11401831358671188,
+            "relevant_policies": [
+              "P08"
+            ]
+          },
+          {
+            "id": "P10",
+            "score": 0.022080065682530403,
+            "relevant_policies": [
+              "P10"
+            ]
+          },
+          {
+            "id": "P09",
+            "score": -0.032763492316007614,
+            "relevant_policies": [
+              "P09"
+            ]
+          }
+        ],
+        "fixed_semantic": [
+          {
+            "id": "FIX400",
+            "score": 0.6728663444519043,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.5378640294075012,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.485004186630249,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.4226377010345459,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.3549546003341675,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.2868129312992096,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.27497947216033936,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.23733654618263245,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.19136852025985718,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.18394893407821655,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.17926569283008575,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.13983730971813202,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.12101273238658905,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.06674393266439438,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.03630605712532997,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          }
+        ],
+        "keyword": [
+          {
+            "id": "FIX400",
+            "score": 0.2346931464276099,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.0711670961240997,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.07079553363598327,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.06636970189834142,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P01"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question": "What should I do if an item is missing from my order?",
+      "expected_policy": "P03",
+      "rankings": {
+        "section_semantic": [
+          {
+            "id": "P03",
+            "score": 0.6773455142974854,
+            "relevant_policies": [
+              "P03"
+            ]
+          },
+          {
+            "id": "P05",
+            "score": 0.35573604702949524,
+            "relevant_policies": [
+              "P05"
+            ]
+          },
+          {
+            "id": "P04",
+            "score": 0.3202154338359833,
+            "relevant_policies": [
+              "P04"
+            ]
+          },
+          {
+            "id": "P01",
+            "score": 0.31131625175476074,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "P07",
+            "score": 0.28846439719200134,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "P12",
+            "score": 0.2560034692287445,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "P06",
+            "score": 0.25071030855178833,
+            "relevant_policies": [
+              "P06"
+            ]
+          },
+          {
+            "id": "P08",
+            "score": 0.23704707622528076,
+            "relevant_policies": [
+              "P08"
+            ]
+          },
+          {
+            "id": "P10",
+            "score": 0.18297483026981354,
+            "relevant_policies": [
+              "P10"
+            ]
+          },
+          {
+            "id": "P02",
+            "score": 0.15462616086006165,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "P11",
+            "score": 0.153638556599617,
+            "relevant_policies": [
+              "P11"
+            ]
+          },
+          {
+            "id": "P09",
+            "score": 0.018770942464470863,
+            "relevant_policies": [
+              "P09"
+            ]
+          }
+        ],
+        "fixed_semantic": [
+          {
+            "id": "FIX600",
+            "score": 0.5899767875671387,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.3696998059749603,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.3432781398296356,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.3415137231349945,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.3375209867954254,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.3097818195819855,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.3079116642475128,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.24442702531814575,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.24362462759017944,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.18985715508460999,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.18862710893154144,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.1691361516714096,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.09246209263801575,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.08688407391309738,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.06654618680477142,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          }
+        ],
+        "keyword": [
+          {
+            "id": "FIX600",
+            "score": 0.3973536876111927,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.1570171667625442,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.1349730356011074,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.038531948605323,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.03726578785753647,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.037081477924879244,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.03500168517327889,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question": "Can I get a refund for cold or stale food?",
+      "expected_policy": "P04",
+      "rankings": {
+        "section_semantic": [
+          {
+            "id": "P04",
+            "score": 0.5378330945968628,
+            "relevant_policies": [
+              "P04"
+            ]
+          },
+          {
+            "id": "P02",
+            "score": 0.3068746030330658,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "P12",
+            "score": 0.3005707263946533,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "P03",
+            "score": 0.2880744934082031,
+            "relevant_policies": [
+              "P03"
+            ]
+          },
+          {
+            "id": "P07",
+            "score": 0.2579937279224396,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "P05",
+            "score": 0.22887113690376282,
+            "relevant_policies": [
+              "P05"
+            ]
+          },
+          {
+            "id": "P08",
+            "score": 0.21725967526435852,
+            "relevant_policies": [
+              "P08"
+            ]
+          },
+          {
+            "id": "P06",
+            "score": 0.1961446851491928,
+            "relevant_policies": [
+              "P06"
+            ]
+          },
+          {
+            "id": "P10",
+            "score": 0.18653106689453125,
+            "relevant_policies": [
+              "P10"
+            ]
+          },
+          {
+            "id": "P01",
+            "score": 0.15142403542995453,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "P11",
+            "score": 0.0710291936993599,
+            "relevant_policies": [
+              "P11"
+            ]
+          },
+          {
+            "id": "P09",
+            "score": -0.03614892065525055,
+            "relevant_policies": [
+              "P09"
+            ]
+          }
+        ],
+        "fixed_semantic": [
+          {
+            "id": "FIX800",
+            "score": 0.38362032175064087,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.3371044993400574,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.3070662319660187,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.2838292717933655,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.2561831474304199,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.23864640295505524,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.2281862497329712,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.19914789497852325,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.19411733746528625,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.19057023525238037,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.1852821558713913,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.16926459968090057,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.1600046306848526,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.071279376745224,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.05934198573231697,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          }
+        ],
+        "keyword": [
+          {
+            "id": "FIX800",
+            "score": 0.3477239606051875,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.06720392823409878,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.0410282643387659,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.040814056301469746,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.03826253735043335,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P01"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question": "My payment was deducted but my order was not confirmed. What happens?",
+      "expected_policy": "P05",
+      "rankings": {
+        "section_semantic": [
+          {
+            "id": "P05",
+            "score": 0.629831075668335,
+            "relevant_policies": [
+              "P05"
+            ]
+          },
+          {
+            "id": "P01",
+            "score": 0.42699724435806274,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "P07",
+            "score": 0.40136846899986267,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "P03",
+            "score": 0.3792457580566406,
+            "relevant_policies": [
+              "P03"
+            ]
+          },
+          {
+            "id": "P02",
+            "score": 0.33915629982948303,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "P06",
+            "score": 0.33125248551368713,
+            "relevant_policies": [
+              "P06"
+            ]
+          },
+          {
+            "id": "P08",
+            "score": 0.31486383080482483,
+            "relevant_policies": [
+              "P08"
+            ]
+          },
+          {
+            "id": "P12",
+            "score": 0.24863405525684357,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "P04",
+            "score": 0.21629899740219116,
+            "relevant_policies": [
+              "P04"
+            ]
+          },
+          {
+            "id": "P09",
+            "score": 0.13886040449142456,
+            "relevant_policies": [
+              "P09"
+            ]
+          },
+          {
+            "id": "P11",
+            "score": 0.12248135358095169,
+            "relevant_policies": [
+              "P11"
+            ]
+          },
+          {
+            "id": "P10",
+            "score": 0.09358158707618713,
+            "relevant_policies": [
+              "P10"
+            ]
+          }
+        ],
+        "fixed_semantic": [
+          {
+            "id": "FIX1000",
+            "score": 0.48278966546058655,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.4613723158836365,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.4552343487739563,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.41191616654396057,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.39392590522766113,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.3902468979358673,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.37226229906082153,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.3659048080444336,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.35873162746429443,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.3218288719654083,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.2174166738986969,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.2003755271434784,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.1864166557788849,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.1439407616853714,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.08767269551753998,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          }
+        ],
+        "keyword": [
+          {
+            "id": "FIX1000",
+            "score": 0.4543879191192888,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.10922570453746754,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.026803943291007448,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.02592316507684048,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.025794953731146136,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.024348189448811265,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question": "What is the maximum order value for cash on delivery?",
+      "expected_policy": "P06",
+      "rankings": {
+        "section_semantic": [
+          {
+            "id": "P06",
+            "score": 0.6918772459030151,
+            "relevant_policies": [
+              "P06"
+            ]
+          },
+          {
+            "id": "P08",
+            "score": 0.3103117048740387,
+            "relevant_policies": [
+              "P08"
+            ]
+          },
+          {
+            "id": "P01",
+            "score": 0.29133787751197815,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "P05",
+            "score": 0.28786396980285645,
+            "relevant_policies": [
+              "P05"
+            ]
+          },
+          {
+            "id": "P11",
+            "score": 0.2730243504047394,
+            "relevant_policies": [
+              "P11"
+            ]
+          },
+          {
+            "id": "P04",
+            "score": 0.2656536102294922,
+            "relevant_policies": [
+              "P04"
+            ]
+          },
+          {
+            "id": "P07",
+            "score": 0.25096747279167175,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "P12",
+            "score": 0.21574766933918,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "P03",
+            "score": 0.20750850439071655,
+            "relevant_policies": [
+              "P03"
+            ]
+          },
+          {
+            "id": "P10",
+            "score": 0.1437792181968689,
+            "relevant_policies": [
+              "P10"
+            ]
+          },
+          {
+            "id": "P02",
+            "score": 0.08071985095739365,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "P09",
+            "score": 0.055543236434459686,
+            "relevant_policies": [
+              "P09"
+            ]
+          }
+        ],
+        "fixed_semantic": [
+          {
+            "id": "FIX1400",
+            "score": 0.544159471988678,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.398563027381897,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.35354235768318176,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.3534099757671356,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.32977017760276794,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.3159168064594269,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.2886117696762085,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.25824376940727234,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.2443128377199173,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.21447937190532684,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.18435652554035187,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.16099411249160767,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.14916564524173737,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.12646685540676117,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.1209588348865509,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          }
+        ],
+        "keyword": [
+          {
+            "id": "FIX1200",
+            "score": 0.23615967456286155,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.23443279546328924,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.11600909246696164,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.10838874703322962,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.07473665179149144,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.06705491889404448,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.058738987427689196,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.030448500776501655,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.025355167407672612,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question": "Can I cancel an order after the restaurant accepts it?",
+      "expected_policy": "P07",
+      "rankings": {
+        "section_semantic": [
+          {
+            "id": "P07",
+            "score": 0.7680989503860474,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "P05",
+            "score": 0.42130905389785767,
+            "relevant_policies": [
+              "P05"
+            ]
+          },
+          {
+            "id": "P04",
+            "score": 0.381401002407074,
+            "relevant_policies": [
+              "P04"
+            ]
+          },
+          {
+            "id": "P08",
+            "score": 0.3269530236721039,
+            "relevant_policies": [
+              "P08"
+            ]
+          },
+          {
+            "id": "P12",
+            "score": 0.32604214549064636,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "P03",
+            "score": 0.30763763189315796,
+            "relevant_policies": [
+              "P03"
+            ]
+          },
+          {
+            "id": "P01",
+            "score": 0.29406630992889404,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "P06",
+            "score": 0.2836683392524719,
+            "relevant_policies": [
+              "P06"
+            ]
+          },
+          {
+            "id": "P02",
+            "score": 0.26805078983306885,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "P09",
+            "score": 0.16293224692344666,
+            "relevant_policies": [
+              "P09"
+            ]
+          },
+          {
+            "id": "P11",
+            "score": 0.14874786138534546,
+            "relevant_policies": [
+              "P11"
+            ]
+          },
+          {
+            "id": "P10",
+            "score": 0.07613483816385269,
+            "relevant_policies": [
+              "P10"
+            ]
+          }
+        ],
+        "fixed_semantic": [
+          {
+            "id": "FIX1600",
+            "score": 0.7368948459625244,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.5115980505943298,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.5071353316307068,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.4361049234867096,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.42349931597709656,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.41079673171043396,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.2837442457675934,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.2791835367679596,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.27047890424728394,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.24631628394126892,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.2189987748861313,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.2118506133556366,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.17982088029384613,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.13617011904716492,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.10847391188144684,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          }
+        ],
+        "keyword": [
+          {
+            "id": "FIX1600",
+            "score": 0.38227688184740255,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.11114018085985264,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.031728172355360504,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.03068558385699908,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.030533818438383698,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.02882126495290828,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question": "Can I use two promo codes on one order?",
+      "expected_policy": "P08",
+      "rankings": {
+        "section_semantic": [
+          {
+            "id": "P08",
+            "score": 0.6672400236129761,
+            "relevant_policies": [
+              "P08"
+            ]
+          },
+          {
+            "id": "P06",
+            "score": 0.32304683327674866,
+            "relevant_policies": [
+              "P06"
+            ]
+          },
+          {
+            "id": "P07",
+            "score": 0.29606714844703674,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "P09",
+            "score": 0.2451399862766266,
+            "relevant_policies": [
+              "P09"
+            ]
+          },
+          {
+            "id": "P01",
+            "score": 0.22259733080863953,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "P05",
+            "score": 0.16417625546455383,
+            "relevant_policies": [
+              "P05"
+            ]
+          },
+          {
+            "id": "P11",
+            "score": 0.16158218681812286,
+            "relevant_policies": [
+              "P11"
+            ]
+          },
+          {
+            "id": "P04",
+            "score": 0.1423873007297516,
+            "relevant_policies": [
+              "P04"
+            ]
+          },
+          {
+            "id": "P03",
+            "score": 0.14031490683555603,
+            "relevant_policies": [
+              "P03"
+            ]
+          },
+          {
+            "id": "P12",
+            "score": 0.1263708472251892,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "P02",
+            "score": 0.0786784365773201,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "P10",
+            "score": 0.052858103066682816,
+            "relevant_policies": [
+              "P10"
+            ]
+          }
+        ],
+        "fixed_semantic": [
+          {
+            "id": "FIX1800",
+            "score": 0.591823935508728,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.3359682261943817,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.33076655864715576,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.23047813773155212,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.22173641622066498,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.2109801173210144,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.20667648315429688,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.19258429110050201,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.18250857293605804,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.17623132467269897,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.1559661626815796,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.13982287049293518,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.13507962226867676,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.09184761345386505,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.07335903495550156,
+            "relevant_policies": [
+              "P02"
+            ]
+          }
+        ],
+        "keyword": [
+          {
+            "id": "FIX1800",
+            "score": 0.4645347171609211,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.12445697791675368,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.03404051193832266,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.029538090847415648,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.029392000724332172,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.02774348848905029,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question": "How can I change my registered mobile number?",
+      "expected_policy": "P09",
+      "rankings": {
+        "section_semantic": [
+          {
+            "id": "P09",
+            "score": 0.6341075301170349,
+            "relevant_policies": [
+              "P09"
+            ]
+          },
+          {
+            "id": "P08",
+            "score": 0.1101054847240448,
+            "relevant_policies": [
+              "P08"
+            ]
+          },
+          {
+            "id": "P10",
+            "score": 0.0943327471613884,
+            "relevant_policies": [
+              "P10"
+            ]
+          },
+          {
+            "id": "P07",
+            "score": 0.08361894637346268,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "P05",
+            "score": 0.07953330874443054,
+            "relevant_policies": [
+              "P05"
+            ]
+          },
+          {
+            "id": "P06",
+            "score": 0.05971520394086838,
+            "relevant_policies": [
+              "P06"
+            ]
+          },
+          {
+            "id": "P03",
+            "score": 0.04803457111120224,
+            "relevant_policies": [
+              "P03"
+            ]
+          },
+          {
+            "id": "P01",
+            "score": 0.010953742079436779,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "P04",
+            "score": -0.007471608463674784,
+            "relevant_policies": [
+              "P04"
+            ]
+          },
+          {
+            "id": "P12",
+            "score": -0.009486320428550243,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "P11",
+            "score": -0.01531246304512024,
+            "relevant_policies": [
+              "P11"
+            ]
+          },
+          {
+            "id": "P02",
+            "score": -0.06205686926841736,
+            "relevant_policies": [
+              "P02"
+            ]
+          }
+        ],
+        "fixed_semantic": [
+          {
+            "id": "FIX2000",
+            "score": 0.5120112299919128,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.3495551347732544,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.17355187237262726,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.1652594953775406,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.13676957786083221,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.1232151910662651,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.10460833460092545,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.09729543328285217,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.07976745069026947,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.06337905675172806,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.049786441028118134,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.04862293228507042,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.02164524607360363,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.01745271310210228,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": -0.06455777585506439,
+            "relevant_policies": [
+              "P02"
+            ]
+          }
+        ],
+        "keyword": [
+          {
+            "id": "FIX2000",
+            "score": 0.5119680364913612,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.04574051353014055,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.04209610896949642,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P01"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question": "What should I do if the app keeps crashing?",
+      "expected_policy": "P10",
+      "rankings": {
+        "section_semantic": [
+          {
+            "id": "P10",
+            "score": 0.605811595916748,
+            "relevant_policies": [
+              "P10"
+            ]
+          },
+          {
+            "id": "P03",
+            "score": 0.12178516387939453,
+            "relevant_policies": [
+              "P03"
+            ]
+          },
+          {
+            "id": "P12",
+            "score": 0.08624057471752167,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "P04",
+            "score": 0.07585024833679199,
+            "relevant_policies": [
+              "P04"
+            ]
+          },
+          {
+            "id": "P05",
+            "score": 0.056793391704559326,
+            "relevant_policies": [
+              "P05"
+            ]
+          },
+          {
+            "id": "P07",
+            "score": 0.04002554342150688,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "P02",
+            "score": 0.008189269341528416,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "P09",
+            "score": 0.003405515104532242,
+            "relevant_policies": [
+              "P09"
+            ]
+          },
+          {
+            "id": "P01",
+            "score": -0.008269171230494976,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "P11",
+            "score": -0.04477926716208458,
+            "relevant_policies": [
+              "P11"
+            ]
+          },
+          {
+            "id": "P06",
+            "score": -0.04496817663311958,
+            "relevant_policies": [
+              "P06"
+            ]
+          },
+          {
+            "id": "P08",
+            "score": -0.086043581366539,
+            "relevant_policies": [
+              "P08"
+            ]
+          }
+        ],
+        "fixed_semantic": [
+          {
+            "id": "FIX2400",
+            "score": 0.4332164227962494,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.3114033341407776,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.1539972871541977,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.08933940529823303,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.07974215596914291,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.06679807603359222,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.011500769294798374,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.00185353122651577,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.0006450219661928713,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": -0.0029713325202465057,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": -0.005775474011898041,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": -0.009301353245973587,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": -0.024319244548678398,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": -0.03447386622428894,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": -0.05299277603626251,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          }
+        ],
+        "keyword": [
+          {
+            "id": "FIX2200",
+            "score": 0.1418680115669062,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.13056458734926474,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P01"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question": "What benefits do Gold members receive?",
+      "expected_policy": "P11",
+      "rankings": {
+        "section_semantic": [
+          {
+            "id": "P11",
+            "score": 0.6422203183174133,
+            "relevant_policies": [
+              "P11"
+            ]
+          },
+          {
+            "id": "P01",
+            "score": 0.13494494557380676,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "P06",
+            "score": 0.08657076209783554,
+            "relevant_policies": [
+              "P06"
+            ]
+          },
+          {
+            "id": "P08",
+            "score": 0.06368454545736313,
+            "relevant_policies": [
+              "P08"
+            ]
+          },
+          {
+            "id": "P04",
+            "score": 0.03184165805578232,
+            "relevant_policies": [
+              "P04"
+            ]
+          },
+          {
+            "id": "P10",
+            "score": 0.0269734226167202,
+            "relevant_policies": [
+              "P10"
+            ]
+          },
+          {
+            "id": "P12",
+            "score": 0.02532551810145378,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "P02",
+            "score": 0.002225704723969102,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "P09",
+            "score": -0.007447544485330582,
+            "relevant_policies": [
+              "P09"
+            ]
+          },
+          {
+            "id": "P03",
+            "score": -0.0264061838388443,
+            "relevant_policies": [
+              "P03"
+            ]
+          },
+          {
+            "id": "P07",
+            "score": -0.026418207213282585,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "P05",
+            "score": -0.03811080753803253,
+            "relevant_policies": [
+              "P05"
+            ]
+          }
+        ],
+        "fixed_semantic": [
+          {
+            "id": "FIX2400",
+            "score": 0.3871556520462036,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.23471111059188843,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.17121349275112152,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.1448717713356018,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.09951481968164444,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.07247669249773026,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.07114109396934509,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.045296695083379745,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.03287646919488907,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.03041231259703636,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.027530772611498833,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.0052760266698896885,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": -0.011775879189372063,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": -0.019585708156228065,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": -0.027253223583102226,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          }
+        ],
+        "keyword": [
+          {
+            "id": "FIX2400",
+            "score": 0.3683116145793394,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.06018360583611794,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX2600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P01"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question": "When is an unresolved ticket escalated?",
+      "expected_policy": "P12",
+      "rankings": {
+        "section_semantic": [
+          {
+            "id": "P12",
+            "score": 0.7473446130752563,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "P03",
+            "score": 0.31038111448287964,
+            "relevant_policies": [
+              "P03"
+            ]
+          },
+          {
+            "id": "P04",
+            "score": 0.25206488370895386,
+            "relevant_policies": [
+              "P04"
+            ]
+          },
+          {
+            "id": "P05",
+            "score": 0.24306468665599823,
+            "relevant_policies": [
+              "P05"
+            ]
+          },
+          {
+            "id": "P11",
+            "score": 0.21721585094928741,
+            "relevant_policies": [
+              "P11"
+            ]
+          },
+          {
+            "id": "P07",
+            "score": 0.2062273770570755,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "P01",
+            "score": 0.20113638043403625,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "P06",
+            "score": 0.18160177767276764,
+            "relevant_policies": [
+              "P06"
+            ]
+          },
+          {
+            "id": "P10",
+            "score": 0.15419736504554749,
+            "relevant_policies": [
+              "P10"
+            ]
+          },
+          {
+            "id": "P02",
+            "score": 0.1469576060771942,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "P08",
+            "score": 0.1311873197555542,
+            "relevant_policies": [
+              "P08"
+            ]
+          },
+          {
+            "id": "P09",
+            "score": 0.006629077717661858,
+            "relevant_policies": [
+              "P09"
+            ]
+          }
+        ],
+        "fixed_semantic": [
+          {
+            "id": "FIX2600",
+            "score": 0.5419178009033203,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.3894560933113098,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.260712206363678,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.25450795888900757,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.23192648589611053,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.2306523621082306,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.22004996240139008,
+            "relevant_policies": [
+              "P01"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.21593734622001648,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.21580985188484192,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.20947885513305664,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.18751181662082672,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.17899268865585327,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.13236400485038757,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.09213203191757202,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": -0.022318953648209572,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          }
+        ],
+        "keyword": [
+          {
+            "id": "FIX2600",
+            "score": 0.17350165583595653,
+            "relevant_policies": [
+              "P11",
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2400",
+            "score": 0.13663408612123992,
+            "relevant_policies": [
+              "P10",
+              "P11"
+            ]
+          },
+          {
+            "id": "FIX2800",
+            "score": 0.10620885856756891,
+            "relevant_policies": [
+              "P12"
+            ]
+          },
+          {
+            "id": "FIX2200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P09",
+              "P10"
+            ]
+          },
+          {
+            "id": "FIX2000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P08",
+              "P09"
+            ]
+          },
+          {
+            "id": "FIX1800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P07",
+              "P08"
+            ]
+          },
+          {
+            "id": "FIX1600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P06",
+              "P07"
+            ]
+          },
+          {
+            "id": "FIX1200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P05",
+              "P06"
+            ]
+          },
+          {
+            "id": "FIX1000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P04",
+              "P05"
+            ]
+          },
+          {
+            "id": "FIX800",
+            "score": 0.0,
+            "relevant_policies": [
+              "P03",
+              "P04"
+            ]
+          },
+          {
+            "id": "FIX600",
+            "score": 0.0,
+            "relevant_policies": [
+              "P02",
+              "P03"
+            ]
+          },
+          {
+            "id": "FIX400",
+            "score": 0.0,
+            "relevant_policies": [
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX200",
+            "score": 0.0,
+            "relevant_policies": [
+              "P01",
+              "P02"
+            ]
+          },
+          {
+            "id": "FIX000",
+            "score": 0.0,
+            "relevant_policies": [
+              "P01"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "retrieval_metrics": {
+    "section_semantic": {
+      "hit_at_1": 12,
+      "hit_at_1_percent": 100.0,
+      "hit_at_3": 12,
+      "hit_at_3_percent": 100.0,
+      "total_questions": 12
+    },
+    "fixed_semantic": {
+      "hit_at_1": 12,
+      "hit_at_1_percent": 100.0,
+      "hit_at_3": 12,
+      "hit_at_3_percent": 100.0,
+      "total_questions": 12
+    },
+    "keyword": {
+      "hit_at_1": 12,
+      "hit_at_1_percent": 100.0,
+      "hit_at_3": 12,
+      "hit_at_3_percent": 100.0,
+      "total_questions": 12
+    }
+  },
+  "cosine_validation": {
+    "pairs_checked": 30,
+    "maximum_absolute_difference": 8.940696716308594e-08,
+    "tolerance": 1e-06,
+    "passed": true
+  },
+  "out_of_scope_evaluation": [
+    {
+      "question": "What is the capital of Australia?",
+      "top_policy": "P11",
+      "top_score": 0.020693,
+      "threshold": 0.2,
+      "rejected": true
+    },
+    {
+      "question": "Can you recommend a laptop for gaming?",
+      "top_policy": "P10",
+      "top_score": 0.079367,
+      "threshold": 0.2,
+      "rejected": true
+    },
+    {
+      "question": "How should I invest in mutual funds?",
+      "top_policy": "P10",
+      "top_score": 0.027853,
+      "threshold": 0.2,
+      "rejected": true
+    }
+  ],
+  "in_scope_threshold_evaluation": [
+    {
+      "question": "When will I receive compensation for a late delivery?",
+      "expected_policy": "P01",
+      "top_policy": "P01",
+      "top_score": 0.657769,
+      "false_refusal": false
+    },
+    {
+      "question": "How long does a UPI refund take after approval?",
+      "expected_policy": "P02",
+      "top_policy": "P02",
+      "top_score": 0.694983,
+      "false_refusal": false
+    },
+    {
+      "question": "What should I do if an item is missing from my order?",
+      "expected_policy": "P03",
+      "top_policy": "P03",
+      "top_score": 0.677346,
+      "false_refusal": false
+    },
+    {
+      "question": "Can I get a refund for cold or stale food?",
+      "expected_policy": "P04",
+      "top_policy": "P04",
+      "top_score": 0.537833,
+      "false_refusal": false
+    },
+    {
+      "question": "My payment was deducted but my order was not confirmed. What happens?",
+      "expected_policy": "P05",
+      "top_policy": "P05",
+      "top_score": 0.629831,
+      "false_refusal": false
+    },
+    {
+      "question": "What is the maximum order value for cash on delivery?",
+      "expected_policy": "P06",
+      "top_policy": "P06",
+      "top_score": 0.691877,
+      "false_refusal": false
+    },
+    {
+      "question": "Can I cancel an order after the restaurant accepts it?",
+      "expected_policy": "P07",
+      "top_policy": "P07",
+      "top_score": 0.768099,
+      "false_refusal": false
+    },
+    {
+      "question": "Can I use two promo codes on one order?",
+      "expected_policy": "P08",
+      "top_policy": "P08",
+      "top_score": 0.66724,
+      "false_refusal": false
+    },
+    {
+      "question": "How can I change my registered mobile number?",
+      "expected_policy": "P09",
+      "top_policy": "P09",
+      "top_score": 0.634108,
+      "false_refusal": false
+    },
+    {
+      "question": "What should I do if the app keeps crashing?",
+      "expected_policy": "P10",
+      "top_policy": "P10",
+      "top_score": 0.605812,
+      "false_refusal": false
+    },
+    {
+      "question": "What benefits do Gold members receive?",
+      "expected_policy": "P11",
+      "top_policy": "P11",
+      "top_score": 0.64222,
+      "false_refusal": false
+    },
+    {
+      "question": "When is an unresolved ticket escalated?",
+      "expected_policy": "P12",
+      "top_policy": "P12",
+      "top_score": 0.747345,
+      "false_refusal": false
+    }
+  ]
+}

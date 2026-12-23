@@ -1,4 +1,5 @@
- # Part D – Retrieval-Augmented Generation (RAG) Report
+
+# Part D – Retrieval-Augmented Generation (RAG) Report
 
 ## 1. Policy Document Preparation
 
@@ -7,9 +8,11 @@ The Care Policy Handbook contains 12 policy sections, identified as P01 to P12.
 Two chunking approaches were implemented:
 
 - **Section-based chunking:** 12 chunks, with one chunk for each policy section.
-- **Fixed-size chunking:** 15 chunks.
+- **Fixed-size chunking:** 15 chunks, using a chunk size of 200 characters.
 
-Section-based chunking was used for the policy retrieval store because it preserves the meaning and structure of each policy.
+Section-based chunking preserves the meaning and structure of each policy. Fixed-size chunking provides a comparison with a character-based approach.
+
+The section-based approach was selected for the main policy retrieval store.
 
 ## 2. Embedding Model
 
@@ -18,84 +21,147 @@ Section-based chunking was used for the policy retrieval store because it preser
 - **Embedding dimension:** 384
 - **Policy store:** `data/processed/policy_store.json`
 
-The MiniLM backend was verified successfully. The model loading error was `None`, and the policy store was rebuilt with 12 policy sections.
+The MiniLM backend was verified successfully. The model generated 384-dimensional embeddings for the policy sections and customer questions.
 
-## 3. Retrieval Method
+## 3. Retrieval Methods
 
-The system converts policy sections and customer questions into 384-dimensional embeddings.
+Three retrieval approaches were evaluated:
 
-Cosine similarity is used to rank policy sections according to their relevance to the customer question. The top three retrieved sections are considered by the retrieval function.
+1. **Section semantic retrieval:** Uses MiniLM embeddings of complete policy sections.
+2. **Fixed-size semantic retrieval:** Uses MiniLM embeddings of 200-character policy chunks.
+3. **Keyword retrieval:** Uses TF-IDF with English stop-word removal and unigram/bigram features.
 
-The system uses a minimum similarity threshold of **0.20**. If the highest retrieval score is below this threshold, the system returns:
+Cosine similarity was used to rank semantic retrieval results. The keyword baseline used cosine similarity between TF-IDF vectors.
+
+The main RAG implementation retrieves the top three policy sections.
+
+A minimum similarity threshold of 0.20 is used. If the highest retrieval score is below this threshold, the system returns:
 
 `No policy found for this question.`
-
-The threshold was selected based on the observed evaluation scores. It separates the 12 tested policy questions from the three tested out-of-scope questions.
 
 ## 4. Retrieval Evaluation
 
 A test set of 15 questions was used:
 
-- 12 questions covering policy sections P01–P12.
+- 12 in-scope questions covering policy sections P01 to P12.
 - 3 out-of-scope questions unrelated to the Care Policy Handbook.
 
-### Evaluation results
+### 4.1 Individual section-based retrieval results
 
-| Evaluation category | Result |
-|---|---:|
-| Correct policy retrieval | 12/12 |
-| Policy retrieval accuracy (top-1) | 100% |
-| Out-of-scope questions rejected | 3/3 |
-| Total evaluation checks passed | 15/15 |
+| Question | Expected | Retrieved | Score |
+|---|---|---|---:|
+| Late delivery compensation | P01 | P01 | 0.657769 |
+| UPI refund timeline | P02 | P02 | 0.694983 |
+| Missing item | P03 | P03 | 0.677346 |
+| Cold or stale food | P04 | P04 | 0.537833 |
+| Failed payment | P05 | P05 | 0.629831 |
+| Cash on Delivery limit | P06 | P06 | 0.691877 |
+| Order cancellation | P07 | P07 | 0.768099 |
+| Promo code usage | P08 | P08 | 0.667240 |
+| Mobile number change | P09 | P09 | 0.634108 |
+| App crashing | P10 | P10 | 0.605812 |
+| Gold membership benefits | P11 | P11 | 0.642220 |
+| Ticket escalation | P12 | P12 | 0.747345 |
 
-### Out-of-scope evaluation
+All 12 questions retrieved the expected policy section as the top result.
 
-| Question | Highest similarity score | Result |
+### 4.2 Comparison of retrieval methods
+
+| Retrieval method | Hit@1 | Hit@3 |
+|---|---:|---:|
+| Section semantic | 12/12 (100%) | 12/12 (100%) |
+| Fixed-size semantic | 12/12 (100%) | 12/12 (100%) |
+| Keyword TF-IDF | 12/12 (100%) | 12/12 (100%) |
+
+All three retrieval approaches achieved 100% Hit@1 and Hit@3 on the 12-question evaluation set.
+
+### 4.3 Out-of-scope evaluation
+
+The similarity threshold was set to 0.20.
+
+| Question | Highest similarity | Result |
 |---|---:|---|
-| What is the capital of Australia? | 0.0207 | Rejected |
-| Which laptop should I buy? | 0.1561 | Rejected |
-| Should I invest in mutual funds? | 0.0294 | Rejected |
+| What is the capital of Australia? | 0.020693 | Rejected |
+| Can you recommend a laptop for gaming? | 0.079367 | Rejected |
+| How should I invest in mutual funds? | 0.027853 | Rejected |
 
-The highest out-of-scope score was 0.1561, while the lowest top-1 score among the 12 policy questions was 0.4971.
+All three out-of-scope questions were rejected.
 
-This provided a clear separation for the tested questions when using a threshold of 0.20.
+### 4.4 Threshold evaluation
 
-## 5. Answer Generation
+- In-scope questions tested: 12
+- In-scope false refusals: 0
+- Out-of-scope questions tested: 3
+- Out-of-scope questions rejected: 3
 
-The system uses a deterministic extractive mock LLM to generate answers from retrieved policy context.
+The highest out-of-scope similarity score was 0.079367. The lowest top-1 in-scope score was 0.537833.
 
-Answers include the corresponding policy source identifier, such as `[P01]` or `[P02]`.
+This provides a clear separation for the tested questions using the 0.20 threshold. It does not guarantee rejection of every possible out-of-scope question.
 
-When the highest similarity score is below the configured threshold, the system refuses to provide a policy answer and responds with:
+## 5. Cosine Similarity Validation
+
+The custom cosine similarity implementation was compared against scikit-learn's `cosine_similarity`.
+
+- Number of embedding pairs checked: 30
+- Maximum absolute difference: 0.0000000894
+- Allowed tolerance: 0.000001
+- Validation result: Passed
+
+The maximum difference was below the specified tolerance of 1e-6.
+
+## 6. Answer Generation and Prompt Design
+
+The system uses a deterministic extractive mock LLM rather than a production generative language model.
+
+The prompt builder includes:
+
+- **Goal:** Answer the customer's question using the supplied care context.
+- **Context:** Retrieved policy sections and their source identifiers.
+- **Constraint:** Answer only from the supplied context, cite the source, and stay under 80 words.
+- **Format:** A concise answer with a source identifier.
+- **Example:** Sample questions and answers, including an out-of-scope refusal.
+
+Answers include source identifiers such as `[P01]` and `[P02]`.
+
+If sufficient policy context is unavailable, the system returns:
 
 `No policy found for this question.`
 
-This approach keeps the answers grounded in the retrieved policy text.
+## 7. RAG Compared with Fine-Tuning
 
-## 6. Key Findings
+RAG retrieves relevant information from an external knowledge source at query time.
 
-- Section-based chunking produced 12 policy chunks.
-- MiniLM generated 384-dimensional embeddings.
-- All 12 in-scope questions retrieved the expected policy section as the top result.
-- All three tested out-of-scope questions were rejected.
-- The configured minimum similarity threshold was 0.20.
-- The policy store can be rebuilt when policy content changes, without retraining the supervised ticket-classification model.
+The Care Policy Handbook can be updated and the policy store rebuilt without retraining the ticket classifier.
 
-## 7. Limitations
+Fine-tuning changes a model's learned parameters using additional training examples.
 
-The evaluation uses a small test set of 15 questions. The selected similarity threshold is supported by these observed results but does not guarantee correct rejection of every possible out-of-scope question.
+Fine-tuning can help a model learn a particular task, style or domain-specific pattern.
 
-The answer-generation component uses a deterministic extractive mock LLM rather than a production generative language model. Further testing with paraphrased questions, ambiguous queries, and additional out-of-scope examples would improve evaluation coverage.
+However, changing a policy through fine-tuning generally requires another training process.
 
-## 8. Conclusion
+RAG is suitable for frequently changing care policies because the knowledge source can be updated independently.
 
-The RAG implementation successfully retrieved the expected policy section for all 12 tested policy questions and rejected all three tested out-of-scope questions.
+Supervised classification is more suitable for ticket routing because it learns category boundaries from labelled ticket examples.
 
-The combination of section-based chunking, MiniLM embeddings, cosine similarity, and a minimum similarity threshold provides a working baseline for retrieving answers from the Care Policy Handbook.
-RAG report
+## 8. Limitations
 
-Section chunk count: 12. Fixed-size chunk count: 15.
+The evaluation uses a relatively small test set of 15 questions.
 
-Embedding backend: **minilm**. Model: `sentence-transformers/all-MiniLM-L6-v2`.
+All three retrieval approaches achieved 100% on the selected 12 in-scope questions. This result should not be interpreted as guaranteed performance on unseen questions.
 
-All embeddings have 384 columns. The section store is saved to `data/processed/policy_store.json`. Retrieval is suitable for frequently changing care rules because policy text can be updated without retraining a classifier. Ticket routing is better handled by supervised classification because it learns ticket-category boundaries from labelled examples.
+The similarity threshold was evaluated against only three out-of-scope examples.
+
+The answer-generation component is a deterministic extractive mock LLM, not a production generative language model.
+
+Additional testing with paraphrased questions, ambiguous queries, overlapping policies and a larger out-of-scope dataset would provide stronger evidence of generalisation.
+## 9. Conclusion
+
+The RAG implementation successfully retrieved the expected policy section for all 12 tested in-scope questions.
+
+Section semantic retrieval, fixed-size semantic retrieval and keyword TF-IDF retrieval each achieved 100% Hit@1 and Hit@3 on the evaluation set.
+
+All three out-of-scope questions were rejected using the 0.20 similarity threshold, with no false refusals among the 12 in-scope questions.
+
+The cosine similarity implementation also passed validation against scikit-learn within the required tolerance.
+
+The results demonstrate a working baseline for retrieving policy information from the Care Policy Handbook.

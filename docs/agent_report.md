@@ -20,18 +20,18 @@
 
 | Turn | User message | Assistant answer | Tools called | Buffer tokens | Older turns dropped? | Recalled turns |
 |---:|---|---|---|---:|---|---|
-| 1 | Hi, I am Aarav from Pune. | I can help with delivery, payment, item, refund or account issues. Please share an order ID if this concerns an order. | none | 29 | False | none |
-| 2 | My order ORD000266 was very late. | {'order_id': 'ORD000266', 'delay_min': 104, 'compensation_inr': 100, 'policy_id': 'P01'} [ORDER] | get_order_details, check_delay_compensation, predict_refund_risk, search_policy | 46 | False | none |
-| 3 | Will I get any compensation for it? | {'order_id': 'ORD000266', 'delay_min': 104, 'compensation_inr': 100, 'policy_id': 'P01'} [ORDER] | get_order_details, check_delay_compensation, search_policy | 64 | False | none |
-| 4 | Also what is the refund timeline for UPI? | P02 - Refund Timelines Approved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days. Refund timelines start when the refund is approved, not when the order was placed. [P02] | search_policy | 123 | False | none |
-| 5 | Can I use two promo codes next time? | P08 - Promo Codes and Discounts Only one promo code can be applied to an order. Expired or minimum-value-not-met codes are rejected at checkout. Discounts are not combinable with wallet cashback offers. [P08] | search_policy | 137 | True | none |
-| 6 | How do I change my registered mobile number? | P09 - Account and Mobile Number Changes The registered mobile number can be changed from the account settings after verifying a one-time password sent to the existing number. Accounts locked after repeated failed sign-in attempts are unlocked after identity verification. [P09] | search_policy | 144 | True | none |
-| 7 | Do Gold members get free delivery? | P11 - Gold Membership Benefits Gold members get free delivery on orders above 199 INR and priority handling of care tickets. Membership is granted to customers with 12 or more orders in the last 90 days. [P11] | search_policy | 139 | True | none |
-| 8 | The app freezes on the cart page. | P10 - App Problems For crashes, freezing or blank screens, customers should update the app to the latest version and clear its cache. If the problem continues, care logs a technical ticket and shares the ticket number. [P10] | search_policy | 143 | True | none |
-| 9 | What is the cancellation fee after the restaurant accepts? | P07 - Order Cancellation An order can be cancelled free of charge within 60 seconds of placing it. After the restaurant accepts the order, a cancellation fee equal to 50 percent of the order value applies. Once the order is picked up it cannot be cancelled. [P07] | search_policy | 150 | True | none |
-| 10 | Is Cash on Delivery allowed for a 2500 rupee order? | P06 - Cash on Delivery Rules Cash on Delivery is available only for orders up to 2000 INR. Orders above 2000 INR must be paid online. Customers with repeated refused deliveries may lose the cash option. [P06] | search_policy | 146 | True | none |
-| 11 | Remind me which order I complained about and what is my name? | {'key_facts': {'name': 'Aarav', 'city': 'Pune', 'last_order_id': 'ORD000266'}} [MEMORY] | none | 129 | True | turn 2 (score 0.4922): My order ORD000266 was very late.; turn 3 (score 0.1880): Will I get any compensation for it? |
-| 12 | What did I ask earlier about changing my number? | {'recalled_turns': [{'turn': 6, 'text': 'How do I change my registered mobile number?', 'score': 0.555209304443715}, {'turn': 11, 'text': 'Remind me which order I complained about and what is my name?', 'score': 0.30589899060794806}]} [MEMORY] | none | 114 | True | turn 6 (score 0.5552): How do I change my registered mobile number?; turn 11 (score 0.3059): Remind me which order I complained about and what is my name? |
+| 1 | Hi, I am Aarav from Pune. | No policy found for this question. | none | 14 | False | none |
+| 2 | My order ORD000266 was very late. | Your order ORD000266 was delivered 104 minutes after the promised ETA. You are eligible for ₹100 compensation under the late-delivery policy. [P01] | get_order_details, check_delay_compensation, predict_refund_risk, search_policy | 44 | False | none |
+| 3 | Will I get any compensation for it? | Your order ORD000266 was delivered 104 minutes after the promised ETA. You are eligible for ₹100 compensation under the late-delivery policy. [P01] | get_order_details, check_delay_compensation, search_policy | 75 | False | none |
+| 4 | Also what is the refund timeline for UPI? | Approved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days. Refund timelines start when the refund is approved, not when the order was placed. [P02] | search_policy | 130 | False | none |
+| 5 | Can I use two promo codes next time? | Only one promo code can be applied to an order. Expired or minimum-value-not-met codes are rejected at checkout. Discounts are not combinable with wallet cashback offers. [P08] | search_policy | 146 | True | none |
+| 6 | How do I change my registered mobile number? | The registered mobile number can be changed from the account settings after verifying a one-time password sent to the existing number. Accounts locked after repeated failed sign-in attempts are unlocked after identity verification. [P09] | search_policy | 136 | True | none |
+| 7 | Do Gold members get free delivery? | Gold members get free delivery on orders above 199 INR and priority handling of care tickets. Membership is granted to customers with 12 or more orders in the last 90 days. [P11] | search_policy | 121 | True | none |
+| 8 | The app freezes on the cart page. | For crashes, freezing or blank screens, customers should update the app to the latest version and clear its cache. If the problem continues, care logs a technical ticket and shares the ticket number. [P10] | search_policy | 127 | True | none |
+| 9 | What is the cancellation fee after the restaurant accepts? | An order can be cancelled free of charge within 60 seconds of placing it. After the restaurant accepts the order, a cancellation fee equal to 50 percent of the order value applies. Once the order is picked up it cannot be cancelled. [P07] | search_policy | 137 | True | none |
+| 10 | Is Cash on Delivery allowed for a 2500 rupee order? | Cash on Delivery is available only for orders up to 2000 INR. Orders above 2000 INR must be paid online. Customers with repeated refused deliveries may lose the cash option. [P06] | search_policy | 140 | True | none |
+| 11 | Remind me which order I complained about and what is my name? | I found relevant information in our conversation history: {'key_facts': {'name': 'Aarav', 'city': 'Pune', 'last_order_id': 'ORD000266'}} [MEMORY] | none | 127 | True | turn 2 (score 0.4922): My order ORD000266 was very late.; turn 3 (score 0.1880): Will I get any compensation for it? |
+| 12 | What did I ask earlier about changing my number? | I found relevant information in our conversation history: {'recalled_turns': [{'turn': 6, 'text': 'How do I change my registered mobile number?', 'score': 0.555209304443715}, {'turn': 11, 'text': 'Remind me which order I complained about and what is my name?', 'score': 0.30589899060794806}]} [MEMORY] | none | 124 | True | turn 6 (score 0.5552): How do I change my registered mobile number?; turn 11 (score 0.3059): Remind me which order I complained about and what is my name? |
 
 ## Turn-11 key-facts verification
 
@@ -67,14 +67,14 @@
 
 ## Scenario answer details
 
-- Scenario 1: {'order_id': 'ORD000266', 'delay_min': 104, 'compensation_inr': 100, 'policy_id': 'P01'} [ORDER]
-- Scenario 2: {'order_id': 'ORD000047', 'delay_min': 58, 'compensation_inr': 50, 'policy_id': 'P01'} [ORDER]
-- Scenario 3: {'order_id': 'ORD000009', 'delay_min': 30, 'compensation_inr': 50, 'policy_id': 'P01'} [ORDER]
-- Scenario 4: {'order_id': 'ORD000001', 'delay_min': 29, 'compensation_inr': 0, 'policy_id': 'P01'} [ORDER]
-- Scenario 5: {'order_id': 'ORD000002', 'delay_min': 8, 'compensation_inr': 0, 'policy_id': 'P01'} [ORDER]
+- Scenario 1: Your order ORD000266 was delivered 104 minutes after the promised ETA. You are eligible for ₹100 compensation under the late-delivery policy. [P01]
+- Scenario 2: Your order ORD000047 was delivered 58 minutes after the promised ETA. You are eligible for ₹50 compensation under the late-delivery policy. [P01]
+- Scenario 3: Your order ORD000009 was delivered 30 minutes after the promised ETA. You are eligible for ₹50 compensation under the late-delivery policy. [P01]
+- Scenario 4: Your order ORD000001 was delivered 29 minutes after the promised ETA. No compensation is due because the delay was below the 30-minute eligibility threshold. [P01]
+- Scenario 5: Your order ORD000002 was delivered 8 minutes after the promised ETA. No compensation is due because the delay was below the 30-minute eligibility threshold. [P01]
 - Scenario 6: I couldn't find that order. Please verify the order ID and contact care if it is correct.
 - Scenario 7: I could not verify that order ID. Please check it and try again.
-- Scenario 8: P02 - Refund Timelines Approved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days. Refund timelines start whe...
+- Scenario 8: Approved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days. Refund timelines start when the refund is approve...
 
 ## Single-agent design
 
@@ -89,3 +89,12 @@ A single orchestrator is suitable here because the workflow has a small determin
 - Eight scenarios passed: **8/8**
 
 Note: This report is generated by executing the repository's `run_agent` code against the prescribed scripted messages and scenarios in this local environment. It is not transcribed or inferred from screenshots.
+
+
+## Additional out-of-scope validation
+
+- Test query: What are the best places to visit in Australia?
+- Agent response: No policy found for this question.
+- Tool calls made: 0
+- Expected behaviour: Refuse unrelated questions without calling tools.
+- Validation passed: **True**

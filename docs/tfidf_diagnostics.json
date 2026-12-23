@@ -1,0 +1,140 @@
+{
+  "classification_report": {
+    "app_or_account": {
+      "precision": 0.9333333333333333,
+      "recall": 0.9333333333333333,
+      "f1-score": 0.9333333333333333,
+      "support": 30.0
+    },
+    "food_quality": {
+      "precision": 1.0,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9830508474576272,
+      "support": 30.0
+    },
+    "late_delivery": {
+      "precision": 0.9354838709677419,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9508196721311475,
+      "support": 30.0
+    },
+    "payment_failure": {
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1-score": 0.967741935483871,
+      "support": 30.0
+    },
+    "refund_status": {
+      "precision": 0.9642857142857143,
+      "recall": 0.9,
+      "f1-score": 0.9310344827586207,
+      "support": 30.0
+    },
+    "wrong_or_missing_item": {
+      "precision": 0.9666666666666667,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9666666666666667,
+      "support": 30.0
+    },
+    "accuracy": 0.9555555555555556,
+    "macro avg": {
+      "precision": 0.9562115975422426,
+      "recall": 0.9555555555555556,
+      "f1-score": 0.9554411563052111,
+      "support": 180.0
+    },
+    "weighted avg": {
+      "precision": 0.9562115975422428,
+      "recall": 0.9555555555555556,
+      "f1-score": 0.955441156305211,
+      "support": 180.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      28,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      29,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      29,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      30,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      27,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      29
+    ]
+  ],
+  "class_order": [
+    "app_or_account",
+    "food_quality",
+    "late_delivery",
+    "payment_failure",
+    "refund_status",
+    "wrong_or_missing_item"
+  ],
+  "test_samples": 180,
+  "total_misclassified": 8,
+  "five_misclassified_tickets": [
+    {
+      "ticket_text": "Cancelled my order last week and the money has not returned, also they packed the wrong item and forgot the extra side, this is urgent!!!",
+      "actual_category": "refund_status",
+      "predicted_category": "wrong_or_missing_item"
+    },
+    {
+      "ticket_text": "refund shows processed but I have not received it in my bank, also transaction declined error but balance reduced, thanks",
+      "actual_category": "refund_status",
+      "predicted_category": "payment_failure"
+    },
+    {
+      "ticket_text": "cancelled my order last week and the money has not returned, also the app crashes every time I open the cart, thanks order #ORD000755 @support #worstservice",
+      "actual_category": "refund_status",
+      "predicted_category": "app_or_account"
+    },
+    {
+      "ticket_text": "MY COLD COFFEE WAS NOT IN THE PACKAGE AT ALL, ALSO THE DELIVERY PARTNER IS TAKING FOREVER AND THE TRACKER IS STUCK order #ORD000288 @support #worstservice",
+      "actual_category": "wrong_or_missing_item",
+      "predicted_category": "late_delivery"
+    },
+    {
+      "ticket_text": "The food was cold and tasted stale when it arrived, also i was promised a refund but nothing has come back to my account, this is urgent!!!",
+      "actual_category": "food_quality",
+      "predicted_category": "refund_status"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ Health check: `{"status": "ok", "model_version": "v2"}`
 
 ## POST /predict-risk
 
-### 1. valid order 1 (HTTP 200; 320.50 ms)
+### 1. valid order 1 (HTTP 200; 1262.35 ms)
 Request:
 ```json
 {
@@ -42,7 +42,7 @@ Response:
 }
 ```
 
-### 2. valid order 2 (HTTP 200; 82.65 ms)
+### 2. valid order 2 (HTTP 200; 55.78 ms)
 Request:
 ```json
 {
@@ -78,7 +78,7 @@ Response:
 }
 ```
 
-### 3. invalid missing required fields (HTTP 422; 21.02 ms)
+### 3. invalid missing required fields (HTTP 422; 2.38 ms)
 Request:
 ```json
 {
@@ -304,7 +304,7 @@ Response:
 
 ## POST /triage
 
-### 1. valid late-delivery ticket (HTTP 200; 596.39 ms)
+### 1. valid late-delivery ticket (HTTP 200; 467.24 ms)
 Request:
 ```json
 {
@@ -315,11 +315,11 @@ Response:
 ```json
 {
   "category": "late_delivery",
-  "confidence": 0.7956154396989745
+  "confidence": 0.7956154396989744
 }
 ```
 
-### 2. valid payment ticket (HTTP 200; 9.52 ms)
+### 2. valid payment ticket (HTTP 200; 18.57 ms)
 Request:
 ```json
 {
@@ -334,7 +334,7 @@ Response:
 }
 ```
 
-### 3. invalid empty text (HTTP 422; 2.49 ms)
+### 3. invalid empty text (HTTP 422; 26.39 ms)
 Request:
 ```json
 {
@@ -363,7 +363,7 @@ Response:
 
 ## POST /ask
 
-### 1. valid UPI policy question (HTTP 200; 15216.77 ms)
+### 1. valid UPI policy question (HTTP 200; 12937.17 ms)
 Request:
 ```json
 {
@@ -374,7 +374,7 @@ Request:
 Response:
 ```json
 {
-  "answer": "P02 - Refund Timelines\nApproved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days. Refund timelines start when the refund is approved, not when the order was placed. [P02]",
+  "answer": "Approved refunds go back to the original payment method. Wallet refunds are instant, UPI refunds take 2 to 3 business days, and card refunds take 5 to 7 business days. Refund timelines start when the refund is approved, not when the order was placed. [P02]",
   "trace": [
     {
       "thought": "Use the order or policy tool selected by the explicit routing rules.",
@@ -407,11 +407,11 @@ Response:
     }
   ],
   "category": "refund_status",
-  "confidence": 0.48226890664873606
+  "confidence": 0.4822689066487375
 }
 ```
 
-### 2. valid order follow-up (HTTP 200; 245.84 ms)
+### 2. valid order follow-up (HTTP 200; 186.71 ms)
 Request:
 ```json
 {
@@ -422,7 +422,7 @@ Request:
 Response:
 ```json
 {
-  "answer": "{'order_id': 'ORD000266', 'delay_min': 104, 'compensation_inr': 100, 'policy_id': 'P01'} [ORDER]",
+  "answer": "Your order ORD000266 was delivered 104 minutes after the promised ETA. You are eligible for ₹100 compensation under the late-delivery policy. [P01]",
   "trace": [
     {
       "thought": "Validate the supplied order before any dependent tool.",
@@ -498,11 +498,11 @@ Response:
     }
   ],
   "category": "late_delivery",
-  "confidence": 0.44287493478365886
+  "confidence": 0.442874934783659
 }
 ```
 
-### 3. invalid empty message (HTTP 422; 3.91 ms)
+### 3. invalid empty message (HTTP 422; 2.77 ms)
 Request:
 ```json
 {
@@ -534,24 +534,11 @@ Response:
 
 | Mode | Calls/orders | Total time | Per-order time |
 |---|---:|---:|---:|
-| `predict_one` repeated on one order | 100 calls | 6.6810 s | 66.810 ms/call |
-| `predict_batch` over the cleaned dataset | 4000 orders | 0.1595 s | 0.0399 ms/order |
+| `predict_one` repeated on one order | 100 calls | 6.1281 s | 61.281 ms/call |
+| `predict_batch` over the cleaned dataset | 4000 orders | 0.1296 s | 0.0324 ms/order |
 
 20-row parity check: **PASS**; maximum absolute probability difference = `0` (required tolerance: `1e-9`).
 
 Use `predict_one` for a live care interaction when one order needs an immediate risk score. Use `predict_batch` for a nightly or scheduled proactive review where thousands of orders can be scored together efficiently. Batch processing avoids repeated model and feature-preparation overhead for each record.
 
 Note: These timings are from this local machine and are environment-specific; they are not cloud or production latency measurements.
-## API Verification Summary
-
-| Endpoint | Successful Tests | Validation Tests |
-|---|---:|---:|
-| /predict-risk | 2 | 1 |
-| /triage | 2 | 1 |
-| /ask | 2 | 1 |
-
-All recorded successful endpoint requests returned HTTP 200.
-All recorded invalid-input requests returned HTTP 422.
-
-Health check: PASS
-Batch prediction parity: PASS
